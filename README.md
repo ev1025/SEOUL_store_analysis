@@ -128,7 +128,7 @@ SEOUL_store_analysis/
 ## 3. 기술 스택
 
 **AI & Data**
-- **매출 예측**: scikit-learn 1.6.1, Keras 3.8.0 (저장된 모델 · 스케일러 파일 기준), XGBoost
+- **매출 예측**: scikit-learn 1.6.1, Keras 3.8.0, XGBoost
 - **언어 모델**: GPT-4o-mini 미세조정, Gemma3 4B · 12B (Unsloth 2025.3.19, LoRA)
 - **검색**: ChromaDB, OpenAI 임베딩, LangChain 0.3.23, Cohere Rerank (`rerank-v3.5`)
 - **분석 · 시각화**: pandas, numpy, matplotlib, seaborn
@@ -222,7 +222,7 @@ SEOUL_store_analysis/
 | XGBoost | 트리 1,000개, 학습률 0.05, 깊이 6 | 값의 근거는 기록이 없다. 조합을 바꿔 찾는 칸(GridSearchCV)은 결과가 남아 있지 않다 |
 | RandomForest | 트리 10개 | 기록 없음 |
 | 상위 변수만 쓴 XGBoost | 두 모델의 중요도 상위 10개씩을 합친 19개만 쓴다 | 전체 변수를 쓴 결과와 견준다 |
-| LSTM · DeepAR+ | 앞의 10행을 보고 다음 행의 매출을 맞힌다. LSTM 층 3개(256 · 128 · 64), 드롭아웃 0.4 | 드롭아웃은 과적합 방지용이다 (노트북 주석). 10행의 근거는 기록이 없다 |
+| LSTM · DeepAR+ | 앞의 10행을 보고 다음 행의 매출을 맞힌다. LSTM 층 3개(256 · 128 · 64), 드롭아웃 0.4 | 드롭아웃은 과적합 방지용이다. 10행의 근거는 기록이 없다 |
 
 이름은 DeepAR+지만 확률 분포를 내는 원래의 DeepAR은 아니다. LSTM과 층 구성이 같고, 학습 중에 검증 데이터를 함께 본다는 점만 다르다.
 
@@ -242,7 +242,7 @@ MMR · Rerank · Few-shot은 Gemma3 실험 노트북에만 있다. 서비스 화
 
 **100일 생존 확률**
 
-RandomForest의 Feature_importances를 기준으로 핵심지표를 설계했다. 폐업률 · 개업률 · 유사 점포 수 · 매출 비율 · 유동인구 · 상주인구 · 임대료 비율에 가중치를 곱해 더한 뒤, 업종 50% · 상권 30% · 행정동 20%로 합친다. 50 · 30 · 20은 임의로 정한 값이다 (노트북 주석). 지표별 가중치를 구한 코드는 저장소에 없다.
+RandomForest의 Feature_importances를 기준으로 핵심지표를 설계했다. 폐업률 · 개업률 · 유사 점포 수 · 매출 비율 · 유동인구 · 상주인구 · 임대료 비율에 가중치를 곱해 더한 뒤, 업종 50% · 상권 30% · 행정동 20%로 합친다. 50 · 30 · 20은 임의로 정한 값이다. 지표별 가중치를 구한 코드는 저장소에 없다.
 
 <br>
 
@@ -404,7 +404,7 @@ model.fit(X_train, y_train, epochs=100, batch_size=128, validation_data=(X_val, 
 | `clustering_results.csv` | `streamlit/data/` | `매출예측_모델링.ipynb`의 군집화 결과 (저장하는 칸은 없음) |
 | `ref_data.csv` | `streamlit/data/` | 라벨 참조 표에 좌표를 붙인 파일 (만드는 코드 없음) |
 | `group_average_weights_서비스_라벨.csv` 등 3개 | `streamlit/data/` | 생존 확률 가중치 (만드는 코드 없음) |
-| 벡터 DB `chroma_db3` | `streamlit/` | `매물추천_rag.ipynb` (저장에 약 10시간, 노트북 기록) |
+| 벡터 DB `chroma_db3` | `streamlit/` | `매물추천_rag.ipynb` (저장에 약 10시간) |
 | `OPENAI_API_KEY` | `streamlit/.streamlit/secrets.toml` | 본인 키 |
 
 ```bash
